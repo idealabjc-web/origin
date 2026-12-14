@@ -132,23 +132,23 @@ export default function ConferencesPage({
 
           {/* Conference Cards Grid */}
           {loading ? (
-            <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
                 <div
                   key={i}
-                  className="overflow-hidden rounded-3xl bg-white shadow-sm border border-slate-200 animate-pulse"
+                  className="overflow-hidden rounded-2xl bg-white shadow-sm border border-slate-200 animate-pulse"
                 >
-                  <div className="aspect-[16/10] bg-slate-200" />
-                  <div className="p-6 space-y-3">
-                    <div className="h-5 w-3/4 rounded bg-slate-200" />
-                    <div className="h-4 w-1/2 rounded bg-slate-100" />
-                    <div className="h-4 w-2/3 rounded bg-slate-100" />
+                  <div className="aspect-[16/9] bg-slate-200" />
+                  <div className="p-4 space-y-2.5">
+                    <div className="h-4 w-3/4 rounded bg-slate-200" />
+                    <div className="h-3.5 w-1/2 rounded bg-slate-100" />
+                    <div className="h-3.5 w-2/3 rounded bg-slate-100" />
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <motion.div layout className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <motion.div layout className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               <AnimatePresence mode="popLayout">
                 {filtered.map((c) => {
                   const topicLabel = getConferenceTopic(c)
@@ -168,10 +168,10 @@ export default function ConferencesPage({
                       initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
-                      className="group cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl bg-white shadow-sm transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border border-slate-200 hover:border-gold/60"
+                      className="group cursor-pointer flex flex-col justify-between overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 border border-slate-200 hover:border-gold/60"
                     >
                       <div>
-                        <div className="relative aspect-[16/10] overflow-hidden">
+                        <div className="relative aspect-[16/9] overflow-hidden">
                           <img
                             loading="lazy"
                             src={c.image}
@@ -179,39 +179,34 @@ export default function ConferencesPage({
                             className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent" />
-                          <span className="absolute bottom-3 left-3 rounded-full bg-gold px-3 py-1 text-xs font-bold text-navy-950 shadow-md">
+                          <span className="absolute bottom-2.5 left-2.5 rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-navy-950 shadow-md">
                             {topicLabel}
                           </span>
                         </div>
 
-                        <div className="p-6">
-                          <h3 className="font-display text-xl font-bold text-navy-950 group-hover:text-gold-dark transition leading-snug">
+                        <div className="p-4">
+                          <h3 className="font-display text-base font-bold text-navy-950 group-hover:text-gold-dark transition leading-snug line-clamp-2">
                             {c.title}
                           </h3>
-                          {c.theme && (
-                            <p className="mt-1.5 text-xs font-semibold text-gold-dark line-clamp-1 italic">
-                              {c.theme}
+                          <div className="mt-2.5 space-y-1 text-xs text-charcoal/70 font-medium">
+                            <p className="flex items-center gap-1.5">
+                              <CalendarDays size={13} className="text-gold-dark flex-shrink-0" />
+                              <span className="truncate">{c.date}</span>
                             </p>
-                          )}
-                          <div className="mt-4 space-y-2 text-xs text-charcoal/70 font-medium">
-                            <p className="flex items-center gap-2">
-                              <CalendarDays size={15} className="text-gold-dark flex-shrink-0" />
-                              <span>{c.date}</span>
-                            </p>
-                            <p className="flex items-center gap-2">
-                              <MapPin size={15} className="text-gold-dark flex-shrink-0" />
-                              <span>{c.location}</span>
+                            <p className="flex items-center gap-1.5">
+                              <MapPin size={13} className="text-gold-dark flex-shrink-0" />
+                              <span className="truncate">{c.location}</span>
                             </p>
                           </div>
                         </div>
                       </div>
 
-                      <div className="p-6 pt-0 mt-2 flex items-center justify-between border-t border-slate-100 pt-4">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 group-hover:text-gold-dark transition">
-                          View Full Congress Page
-                          <ArrowRight size={14} className="transition-transform group-hover:translate-x-1 text-gold" />
+                      <div className="px-4 py-3 flex items-center justify-between border-t border-slate-100">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-navy-900 group-hover:text-gold-dark transition">
+                          View Congress
+                          <ArrowRight size={13} className="transition-transform group-hover:translate-x-1 text-gold" />
                         </span>
-                        <span className="rounded-full bg-navy-950 px-3 py-1 text-[11px] font-semibold text-white group-hover:bg-gold group-hover:text-navy-950 transition">
+                        <span className="rounded-full bg-navy-950 px-2.5 py-0.5 text-[11px] font-semibold text-white group-hover:bg-gold group-hover:text-navy-950 transition">
                           Explore
                         </span>
                       </div>

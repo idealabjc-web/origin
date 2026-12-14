@@ -1252,7 +1252,7 @@ export default function ConferenceDetailsPage({
               </button>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {otherConferences.map((c) => (
                 <div
                   key={c.id}
@@ -1271,34 +1271,29 @@ export default function ConferenceDetailsPage({
                       if (onNavigateToConference) onNavigateToConference(c.id)
                     }
                   }}
-                  className="group cursor-pointer rounded-3xl bg-slate-900/80 p-6 shadow-xl border border-white/10 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 hover:border-amber-400/50 flex flex-col justify-between"
+                  className="group cursor-pointer rounded-2xl bg-slate-900/80 p-4 shadow-lg border border-white/10 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-amber-400/50 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="rounded-full bg-amber-400/20 px-3 py-1 text-[11px] font-bold text-amber-300">
+                    <span className="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
                       {getConferenceTopic(c)}
                     </span>
-                    <h4 className="mt-4 font-display text-xl font-bold text-white group-hover:text-amber-300 transition leading-snug">
+                    <h4 className="mt-3 font-display text-base font-bold text-white group-hover:text-amber-300 transition leading-snug line-clamp-2">
                       {c.title}
                     </h4>
-                    {c.theme && (
-                      <p className="mt-1 text-xs text-amber-400/80 line-clamp-1 italic">
-                        {c.theme}
+                    <div className="mt-2.5 space-y-1 text-xs text-slate-300">
+                      <p className="flex items-center gap-1.5">
+                        <CalendarDays size={13} className="text-amber-400 flex-shrink-0" />
+                        <span className="truncate">{c.date}</span>
                       </p>
-                    )}
-                    <div className="mt-4 space-y-1.5 text-xs text-slate-300">
-                      <p className="flex items-center gap-2">
-                        <CalendarDays size={14} className="text-amber-400" />
-                        <span>{c.date}</span>
-                      </p>
-                      <p className="flex items-center gap-2">
-                        <MapPin size={14} className="text-amber-400" />
-                        <span>{c.location}</span>
+                      <p className="flex items-center gap-1.5">
+                        <MapPin size={13} className="text-amber-400 flex-shrink-0" />
+                        <span className="truncate">{c.location}</span>
                       </p>
                     </div>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-amber-400 group-hover:text-white">
+                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-bold text-amber-400 group-hover:text-white">
                     <span>Open Congress Page</span>
-                    <ChevronRight size={14} />
+                    <ChevronRight size={13} />
                   </div>
                 </div>
               ))}

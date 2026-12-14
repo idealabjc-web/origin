@@ -1539,24 +1539,7 @@ export default function OriginCMS({ isOpen, onClose }: { isOpen: boolean; onClos
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-white/60">Category / Topic</label>
-                  <input
-                    type="text"
-                    list="cms-category-list"
-                    value={editingConference.category || ''}
-                    onChange={(e) => setEditingConference({ ...editingConference, category: e.target.value as Category })}
-                    placeholder="e.g. Pharmaceutical Sciences, AI & Robotics..."
-                    className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-white/40 outline-none focus:border-gold"
-                  />
-                  <datalist id="cms-category-list">
-                    {categories.map((c) => (
-                      <option key={c} value={c} />
-                    ))}
-                  </datalist>
-                </div>
-
+              <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-white/60">Conference Dates</label>
                   <input
@@ -1567,17 +1550,17 @@ export default function OriginCMS({ isOpen, onClose }: { isOpen: boolean; onClos
                     className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-white/40 outline-none focus:border-gold"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-white/60">Venue &amp; Location</label>
-                <input
-                  type="text"
-                  value={editingConference.location || ''}
-                  onChange={(e) => setEditingConference({ ...editingConference, location: e.target.value })}
-                  placeholder="e.g. London, UK / Hybrid"
-                  className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-white/40 outline-none focus:border-gold"
-                />
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-white/60">Venue &amp; Location</label>
+                  <input
+                    type="text"
+                    value={editingConference.location || ''}
+                    onChange={(e) => setEditingConference({ ...editingConference, location: e.target.value })}
+                    placeholder="e.g. London, UK / Hybrid"
+                    className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-white/40 outline-none focus:border-gold"
+                  />
+                </div>
               </div>
 
               {/* FLOW ITEM 1: ABOUT */}
