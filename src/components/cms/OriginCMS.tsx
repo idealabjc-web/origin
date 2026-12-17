@@ -17,7 +17,6 @@ import {
   getGlobalPricingTiers, saveGlobalPricingTiers, applyPricingToAllConferences
 } from '../../lib/supabase'
 import {
-  categories,
   parseSessionsList,
   type Category,
   type Conference,
@@ -2271,16 +2270,6 @@ export default function OriginCMS({ isOpen, onClose }: { isOpen: boolean; onClos
                   placeholder="e.g. London / Virtual"
                   className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white outline-none focus:border-gold"
                 />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-white/60">Category</label>
-                <select
-                  value={editingEvent.category || 'Technology & Innovation'}
-                  onChange={(e) => setEditingEvent({ ...editingEvent, category: e.target.value as Category })}
-                  className="mt-1.5 w-full rounded-xl border border-white/20 bg-navy-950 px-4 py-2.5 text-sm text-white outline-none focus:border-gold"
-                >
-                  {categories.map((c) => <option key={c} value={c}>{c}</option>)}
-                </select>
               </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
                 <button type="button" onClick={() => setEditingEvent(null)} className="rounded-full px-5 py-2 text-sm text-white/70 hover:bg-white/10">Cancel</button>
